@@ -1,0 +1,188 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family:
+    Inter,
+    system-ui,
+    sans-serif;
+
+  background: #f6f4ef;
+  color: #272727;
+}
+
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 48px;
+}
+
+.page h1 {
+  margin-bottom: 4px;
+}
+
+.page p {
+  margin-top: 0;
+  opacity: 0.55;
+}
+
+.playground {
+  width: min(760px, 90vw);
+  height: 520px;
+
+  margin-top: 32px;
+
+  border-radius: 28px;
+  background: white;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  position: relative;
+
+  overflow: hidden;
+
+  box-shadow:
+    0 18px 50px rgba(0, 0, 0, 0.06);
+}
+
+.creature {
+  width: 150px;
+  height: 110px;
+
+  position: relative;
+
+  border-radius:
+    48% 52%
+    46% 54% /
+    56% 54%
+    46% 44%;
+
+  background: #e8e5de;
+
+  box-shadow:
+    inset 0 -8px 0 rgba(0, 0, 0, 0.035),
+    0 14px 30px rgba(0, 0, 0, 0.12);
+
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+
+.creature:active {
+  cursor: grabbing;
+}
+
+.face {
+  position: absolute;
+  left: 50%;
+  top: 44%;
+
+  width: 54px;
+  height: 20px;
+
+  transform: translate(-50%, -50%);
+}
+
+.eye {
+  position: absolute;
+
+  width: 7px;
+  height: 9px;
+
+  background: #2e2e2e;
+
+  border-radius: 50%;
+}
+
+.eye.left {
+  left: 8px;
+}
+
+.eye.right {
+  right: 8px;
+}
+
+.happy-eye {
+  height: 5px;
+
+  border-radius:
+    50% 50%
+    10% 10%;
+}
+
+.angry-eye {
+  width: 10px;
+  height: 3px;
+
+  border-radius: 10px;
+}
+
+.angry-eye.left {
+  transform: rotate(14deg);
+}
+
+.angry-eye.right {
+  transform: rotate(-14deg);
+}
+
+.sleepy-eye {
+  width: 10px;
+  height: 2px;
+
+  border-radius: 10px;
+}
+
+.creature.sleepy {
+  opacity: 0.85;
+}
+
+.speech {
+  position: absolute;
+  top: -25px;
+  right: 4px;
+
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.zzz {
+  position: absolute;
+  top: -32px;
+  right: 15px;
+
+  font-size: 24px;
+  font-weight: 700;
+
+  animation: floatZ 1.6s ease-in-out infinite;
+}
+
+@keyframes floatZ {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+
+  30% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(-22px);
+    opacity: 0;
+  }
+}
+
+.hint {
+  position: absolute;
+
+  bottom: 24px;
+
+  font-size: 14px;
+  opacity: 0.45;
+}
